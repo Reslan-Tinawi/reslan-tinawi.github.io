@@ -1,14 +1,18 @@
 ---
 title: COVID-19 Interactive Visualization
-layout: single
-header:
-  image: /assets/images/covid-19-post-assets/covid.jpg
-  caption: "Photo credit: [**IRF Coronavirus Rehabilitation Tools**](http://www.rehabforum.org/tools.html)"
-classes: wide
+layout: post
+categories: [Data Visualization]
+tags: [Python, Plotly, COVID-19, Data Visualization]
 toc: true
+math: true
 custom_css: plotly
 plotly: true
+image:
+  path: /assets/images/covid-19-post-assets/covid.jpg
+  alt: COVID-19 coronavirus illustration
 ---
+
+<p class="post-image-credit">Photo credit: <a href="http://www.rehabforum.org/tools.html">IRF Coronavirus Rehabilitation Tools</a></p>
 
 # What is this post about
 
@@ -271,3 +275,5 @@ From this chart, we can notice the following observations:
   - High fatality rate countries: Belgium, the UK, France, Spain and Italy all have a fatality rate higher than 10%.
 
   - Low fatality rate countries: Switzerland, Germany and Portugal have a much lower fatality rate (less than 7%) compared with their neighboring countries.
+
+<script src="{{ '/assets/js/plotly-loader.js' | relative_url }}"></script>

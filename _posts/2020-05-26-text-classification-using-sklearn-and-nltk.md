@@ -1,9 +1,8 @@
 ---
 title: Text Classification with Python (and some AI Explainability!)
-layout: single
-classes: wide
-# TODO: find out why tags aren't working
-tags: [NLP, sklearn, NLTK]
+layout: post
+categories: [Machine Learning, NLP]
+tags: [NLP, sklearn, NLTK, Python, LIME, Explainable AI]
 toc: true
 custom_css: lime
 plotly: true
@@ -12,21 +11,35 @@ plotly: true
 <style type="text/css">
 
     #cross-validation-figure {
-        width: 600px;
-        height: 500px;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
     }
 
-    .plotly-graph-div {
-        margin: 0 auto;
+    #cross-validation-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: contain;
     }
 
-    .row {
+    .word-cloud-row {
         display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    .column {
-        flex: 50%;
+    .word-cloud-column {
+        flex: 1 1 260px;
+        min-width: 0;
         padding: 5px;
+        text-align: center;
+    }
+
+    .word-cloud-column img {
+        max-width: 100%;
+        height: auto;
     }
 
 </style>
@@ -128,14 +141,14 @@ Word-clouds are useful for quickly perceiving the dominant words in data, they d
 
 The following are 4 word-clouds for `grapichs`, `medicine`, `sport-hocky`, and `politics-middle-east` categories, generated using this library: [WordCloud for Python](https://github.com/amueller/word_cloud)
 
-<div class="row">
-    <div class="column">
+<div class="word-cloud-row">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
             <img src="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
         </a>
          <div class="caption">Graphics articles</div>
     </div>
-    <div class="column">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
             <img src="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
         </a>
@@ -143,14 +156,14 @@ The following are 4 word-clouds for `grapichs`, `medicine`, `sport-hocky`, and `
     </div>
 </div>
 
-<div class="row">
-    <div class="column">
+<div class="word-cloud-row">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
             <img src="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
         </a>
         <div class="caption">Sport-hockey articles</div>
     </div>
-    <div class="column">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
             <img src="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
         </a>
@@ -339,9 +352,9 @@ For avoiding over-fitting, we need to make sure that the whole data is exposed t
 
 After performing the previous two steps for each fold we finally evaluate the final model using the held out test set, the following figure gives a visual explanation of how *k-fold* works:
 
-<figure style="max-width: 600px; max-height: 500px;">
+<figure id="cross-validation-figure">
     <a href="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg">
-        <img src="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg" style="max-width: 600px; max-height: 500px;">
+        <img src="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg" alt="Diagram explaining k-fold cross-validation">
     </a>
     <figcaption>
         <p>
@@ -602,3 +615,5 @@ We can see that the `f1-score` had improved by 0.02 from the previous results, a
 # Final remarks
 
 In this post I talked about the main steps of creating a *machine learning* model and how to use `sklearn` API for that, showed the benefit of explaining the model's prediction to go beyond the accuracy metric and understand what the model is actually doing and how to improve it (if possible).
+
+<script src="{{ '/assets/js/plotly-loader.js' | relative_url }}"></script>

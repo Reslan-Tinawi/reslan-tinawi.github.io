@@ -1,7 +1,8 @@
 ---
-title: "About"
+title: About
 permalink: /about/
-toc: true
+icon: fas fa-info-circle
+order: 4
 ---
 
 Machine Learning enthusiast based in Coventry, UK, with an MSc in Data

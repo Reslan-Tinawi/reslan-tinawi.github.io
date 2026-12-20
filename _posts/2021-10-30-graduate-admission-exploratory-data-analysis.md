@@ -1,7 +1,8 @@
 ---
 title: Exploratory Data Analysis of Graduate Admission data
-layout: single
-classes: wide
+layout: post
+categories: [Data Science]
+tags: [Python, Pandas, Plotly, EDA]
 toc: true
 custom_css: plotly
 plotly: true
@@ -13,7 +14,7 @@ In this post, I'll apply different EDA (Exploratory Data Analysis) techniques on
 
 The goal in this data is to predict the _student's chance of admission_ to a postgraduate education, given several _predictor_ variables for the student.
 
-The code can be found on GitHub at this repo: [Graduate-admission](www.google.com).
+The code can be found on GitHub at this repo: [Graduate-admission](https://github.com/Reslan-Tinawi/Graduate-admission).
 
 # Import libraries
 
@@ -1343,3 +1344,5 @@ As we can see, higher university ranking is linked with having research experien
 We can also see that there are some _outlier_ points, where student goes to a low-ranking university and has no research experience, but have _good_ scores.
 
 This way of studying how the relation between two variables changes as a function of other variables is very useful when we have a very large amount of data, and we want to study the relation between two _quanitative variables_, and how this relation changes with respect to other _categorical variables_, as we will have fewer points to investigate, rather than a single scatter plot with too many points.
+
+<script src="{{ '/assets/js/plotly-loader.js' | relative_url }}"></script>
