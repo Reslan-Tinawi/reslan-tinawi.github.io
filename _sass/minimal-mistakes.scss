@@ -4,12 +4,17 @@
  * (mmistakes/minimal-mistakes@4.28.1); only the custom rules below are ours.
  */
 
+/* Copyright comment */
+@import "minimal-mistakes/copyright";
+
 /* Variables */
 @import "minimal-mistakes/variables";
 
 /* Mixins and functions */
 @import "minimal-mistakes/vendor/breakpoint/breakpoint";
 @include breakpoint-set("to ems", true);
+@import "minimal-mistakes/vendor/magnific-popup/magnific-popup"; // Magnific Popup
+@import "minimal-mistakes/vendor/susy/susy";
 @import "minimal-mistakes/mixins";
 
 /* Core CSS */
