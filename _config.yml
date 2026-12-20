@@ -18,12 +18,6 @@ remote_theme: "mmistakes/minimal-mistakes@4.28.1"
 minimal_mistakes_skin: "dark"
 github: [metadata]
 
-# Analytics
-analytics:
-  provider: "google"
-  google:
-    tracking_id: "UA-167142401-1"
-
 author:
   name: "Reslan Tinawi"
   avatar: "/assets/images/bio-photo.jpeg"

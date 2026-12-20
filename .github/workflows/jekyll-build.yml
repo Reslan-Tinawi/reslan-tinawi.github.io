@@ -40,3 +40,7 @@ jobs:
           test "$(grep -Rl --include='*.html' 'assets/css/plotly.css' _site | wc -l)" -eq 2
           grep -Rqs --include='*.html' 'cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5' _site
           grep -Rqs --include='*.html' 'https://reslan-tinawi.co.uk' _site
+          if grep -Rqs --include='*.html' -e 'UA-167142401-1' -e 'googletagmanager.com' -e 'google-analytics.com' _site; then
+            echo 'Unexpected analytics code remains in generated HTML'
+            exit 1
+          fi
