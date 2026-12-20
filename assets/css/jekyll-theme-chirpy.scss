@@ -1,0 +1,100 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* Site-specific figure and embedded-visualisation styles. */
+
+/* Let flex content shrink and keep wide equations inside their own scroll area. */
+main {
+  min-width: 0;
+}
+
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+article figure {
+  border: 1px solid var(--main-border-color);
+  display: flex;
+  flex-flow: column;
+  padding: 5px;
+  max-width: 800px;
+  margin: 1.5rem auto;
+  background: var(--card-bg);
+}
+
+article figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+article figcaption {
+  color: var(--text-muted-color);
+  font: italic smaller sans-serif;
+  padding: 3px;
+  text-align: center;
+}
+
+/* Exported Plotly figures use light labels on transparent backgrounds.
+   Keep their original dark canvas in either site colour mode. */
+article .plotly-graph-div {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1rem auto;
+  background: #17191f;
+  border: 1px solid #3b4252;
+  border-radius: 6px;
+}
+
+/* LIME exports likewise expect a dark canvas. */
+article div.lime {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 1rem auto;
+  padding: 1rem;
+  overflow-x: auto;
+  color: #fff;
+  background: #17191f;
+  border: 1px solid #3b4252;
+  border-radius: 6px;
+}
+
+article div.lime h1,
+article div.lime h2,
+article div.lime h3,
+article div.lime h4,
+article div.lime h5,
+article div.lime h6 {
+  color: #fff;
+}
+
+.post-image-credit {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--text-muted-color);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  article figure {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  article div.lime {
+    padding: 0.5rem;
+  }
+}

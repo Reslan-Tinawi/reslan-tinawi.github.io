@@ -1,8 +1,10 @@
 name: Build Jekyll site
 
 on:
+  push:
+    branches-ignore: [main, master]
   pull_request:
-    branches: [master]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -13,57 +15,33 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+        uses: actions/checkout@v7
         with:
-          ruby-version: '3.1'
+          fetch-depth: 0
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
           bundler-cache: true
+
       - name: Build with Jekyll
-        run: bundle exec jekyll build --trace
+        run: bundle exec jekyll build --trace --destination _site
         env:
           JEKYLL_ENV: production
-          PAGES_API_URL: https://api.github.com
-          REPOSITORY_NAME: ${{ github.repository }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Verify generated site
-        shell: bash
+        run: bash tools/verify-site.sh _site
+
+      - name: Check generated HTML
         run: |
-          set -euo pipefail
-          test -f _site/index.html
-          test -f _site/about/index.html
-          test -f _site/tags/index.html
-          test -f _site/404.html
-          grep -q 'search__toggle' _site/index.html
-          grep -q 'taxonomy__section' _site/tags/index.html
-          test "$(grep -Rl --include='*.html' 'assets/css/lime.css' _site | wc -l)" -eq 1
-          test "$(grep -Rl --include='*.html' 'assets/css/plotly.css' _site | wc -l)" -eq 2
-          grep -Rqs --include='*.html' 'cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5' _site
-          grep -Rqs --include='*.html' 'https://reslan-tinawi.co.uk' _site
-          test -f _site/assets/js/plotly-loader.js
-          test -f _site/assets/js/toc.js
-          grep -qF 'https://cdn.plot.ly/plotly-2.35.3.min.js' _site/assets/js/plotly-loader.js
-          test "$(grep -Rho --include='*.html' 'window\.plotlyCharts\.push' _site | wc -l)" -eq 52
-          test "$(grep -Rho --include='*.html' 'window\.reslanPlotlyRender(' _site | wc -l)" -eq 52
-          test "$(grep -Rho --include='*.html' 'Plotly\.addFrames' _site | wc -l)" -eq 2
-          for page in \
-            2020/05/26/text-classification-using-sklearn-and-nltk.html \
-            2020/06/06/covid-19-visualization.html \
-            2021/10/30/graduate-admission-exploratory-data-analysis.html
-          do
-            grep -qF 'assets/js/plotly-loader.js' "_site/$page"
-            grep -qF 'assets/js/toc.js' "_site/$page"
-          done
-          grep -qF 'assets/js/toc.js' _site/about/index.html
-          if grep -RqsF --include='*.html' 'plotly-latest.min.js' _site; then
-            echo 'Legacy Plotly URL remains in generated HTML'
-            exit 1
-          fi
-          if grep -RqsF --include='*.css' 'article.page{float:left;width:100%}' _site/assets/css; then
-            echo 'Legacy article float override remains in generated CSS'
-            exit 1
-          fi
-          if grep -Rqs --include='*.html' -e 'UA-167142401-1' -e 'googletagmanager.com' -e 'google-analytics.com' _site; then
-            echo 'Unexpected analytics code remains in generated HTML'
-            exit 1
-          fi
+          bundle exec htmlproofer _site \
+            --disable-external \
+            --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/,/^http:\/\/qwone.com\//"
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: chirpy-preview
+          path: _site
+          retention-days: 7

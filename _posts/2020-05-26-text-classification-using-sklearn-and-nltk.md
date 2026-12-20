@@ -1,32 +1,47 @@
 ---
 title: Text Classification with Python (and some AI Explainability!)
-layout: single
-classes: wide
-# TODO: find out why tags aren't working
-tags: [NLP, sklearn, NLTK]
+layout: post
+categories: [Machine Learning, NLP]
+tags: [NLP, sklearn, NLTK, Python, LIME, Explainable AI]
 toc: true
 custom_css: lime
 plotly: true
+# Chirpy's HTML compressor alters strings in the exported LIME bundles.
+compress_html: false
 ---
 
 <style type="text/css">
 
     #cross-validation-figure {
-        width: 600px;
-        height: 500px;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto 1.5rem;
     }
 
-    .plotly-graph-div {
-        margin: 0 auto;
+    #cross-validation-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: contain;
     }
 
-    .row {
+    .word-cloud-row {
         display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
-    .column {
-        flex: 50%;
+    .word-cloud-column {
+        flex: 1 1 260px;
+        min-width: 0;
         padding: 5px;
+        text-align: center;
+    }
+
+    .word-cloud-column img {
+        max-width: 100%;
+        height: auto;
     }
 
 </style>
@@ -49,7 +64,7 @@ In this post, I'll use *multi-class* classification algorithms for classifying n
 
 <figure style="max-width: 500px;">
     <a href="/assets/images/text-classification-post-assets/news-articles-classification.jpg">
-        <img src="/assets/images/text-classification-post-assets/news-articles-classification.jpg">
+        <img src="/assets/images/text-classification-post-assets/news-articles-classification.jpg" alt="News article classification model">
     </a>
     <figcaption>
         <p>
@@ -128,31 +143,31 @@ Word-clouds are useful for quickly perceiving the dominant words in data, they d
 
 The following are 4 word-clouds for `grapichs`, `medicine`, `sport-hocky`, and `politics-middle-east` categories, generated using this library: [WordCloud for Python](https://github.com/amueller/word_cloud)
 
-<div class="row">
-    <div class="column">
+<div class="word-cloud-row">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/graphics-word-cloud.png" alt="Word cloud for graphics articles">
         </a>
          <div class="caption">Graphics articles</div>
     </div>
-    <div class="column">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/medicine-word-cloud.png" alt="Word cloud for medicine articles">
         </a>
         <div class="caption">Medicine articles</div>
     </div>
 </div>
 
-<div class="row">
-    <div class="column">
+<div class="word-cloud-row">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png" alt="Word cloud for sport hockey articles">
         </a>
         <div class="caption">Sport-hockey articles</div>
     </div>
-    <div class="column">
+    <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png" alt="Word cloud for Middle East politics articles">
         </a>
         <div class="caption">Middle-East Politics articles</div>
     </div>
@@ -174,7 +189,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42, strat
 
 # Text vectorization
 
-*Note*: in this section and in the following one, I'll draw some ideas from this book (which I really recommend): [Applied Text Analysis with Python](http://shop.oreilly.com/product/0636920052555.do), the fourth chapter of the book discusses in detail the different vectorization techniques, with sample implementation.
+*Note*: in this section and in the following one, I'll draw some ideas from this book (which I really recommend): [Applied Text Analysis with Python](https://shop.oreilly.com/product/0636920052555.do), the fourth chapter of the book discusses in detail the different vectorization techniques, with sample implementation.
 
 Machine learning algorithms operate *only* on numerical input, expecting a two-dimensional array of size `n_samples`, `n_features` (where rows are samples, and columns are features)
 
@@ -339,9 +354,9 @@ For avoiding over-fitting, we need to make sure that the whole data is exposed t
 
 After performing the previous two steps for each fold we finally evaluate the final model using the held out test set, the following figure gives a visual explanation of how *k-fold* works:
 
-<figure style="max-width: 600px; max-height: 500px;">
+<figure id="cross-validation-figure">
     <a href="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg">
-        <img src="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg" style="max-width: 600px; max-height: 500px;">
+        <img src="/assets/images/text-classification-post-assets/grid_search_cross_validation.jpg" alt="Diagram explaining k-fold cross-validation">
     </a>
     <figcaption>
         <p>
@@ -480,7 +495,7 @@ We can think of our model right now more or less like a *Black Box*, it takes so
 
 <figure style="max-width: 700px;">
     <a href="/assets/images/text-classification-post-assets/black-box-ml.png">
-        <img src="/assets/images/text-classification-post-assets/black-box-ml.png">
+        <img src="/assets/images/text-classification-post-assets/black-box-ml.png" alt="Machine learning model represented as a black box">
     </a>
     <figcaption>
         <p>
@@ -511,7 +526,7 @@ The following figure illustrates the relation between model accuracy and interpr
 
 <figure>
     <a href="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png">
-        <img src="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png">
+        <img src="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png" alt="Model accuracy versus interpretability">
     </a>
     <figcaption>
         <p>
@@ -602,3 +617,5 @@ We can see that the `f1-score` had improved by 0.02 from the previous results, a
 # Final remarks
 
 In this post I talked about the main steps of creating a *machine learning* model and how to use `sklearn` API for that, showed the benefit of explaining the model's prediction to go beyond the accuracy metric and understand what the model is actually doing and how to improve it (if possible).
+
+<script src="{{ '/assets/js/plotly-loader.js' | relative_url }}"></script>

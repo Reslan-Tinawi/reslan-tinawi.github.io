@@ -1,0 +1,6 @@
+<!-- Custom styles preserved from the previous theme. -->
+{% if page.custom_css %}
+  {% for stylesheet in page.custom_css %}
+    <link rel="stylesheet" href="{{ '/assets/css/' | append: stylesheet | append: '.css' | relative_url }}">
+  {% endfor %}
+{% endif %}
