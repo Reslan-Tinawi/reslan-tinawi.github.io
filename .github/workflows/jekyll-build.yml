@@ -26,3 +26,17 @@ jobs:
           PAGES_API_URL: https://api.github.com
           REPOSITORY_NAME: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify generated site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f _site/index.html
+          test -f _site/about/index.html
+          test -f _site/tags/index.html
+          test -f _site/404.html
+          grep -q 'search__toggle' _site/index.html
+          grep -q 'taxonomy__section' _site/tags/index.html
+          test "$(grep -Rl --include='*.html' 'assets/css/lime.css' _site | wc -l)" -eq 1
+          test "$(grep -Rl --include='*.html' 'assets/css/plotly.css' _site | wc -l)" -eq 2
+          grep -Rqs --include='*.html' 'cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5' _site
+          grep -Rqs --include='*.html' 'https://reslan-tinawi.co.uk' _site

@@ -36,6 +36,11 @@ author:
 paginate: 5 # amount of posts to show
 paginate_path: /page:num/
 
+# Taxonomy archives (Liquid-only for GitHub Pages)
+tag_archive:
+  type: liquid
+  path: /tags/
+
 plugins:
   - jekyll-feed
   - jekyll-include-cache
