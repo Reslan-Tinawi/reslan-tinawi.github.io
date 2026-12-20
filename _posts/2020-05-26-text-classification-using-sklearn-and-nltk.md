@@ -62,7 +62,7 @@ In this post, I'll use *multi-class* classification algorithms for classifying n
 
 <figure style="max-width: 500px;">
     <a href="/assets/images/text-classification-post-assets/news-articles-classification.jpg">
-        <img src="/assets/images/text-classification-post-assets/news-articles-classification.jpg">
+        <img src="/assets/images/text-classification-post-assets/news-articles-classification.jpg" alt="News article classification model">
     </a>
     <figcaption>
         <p>
@@ -144,13 +144,13 @@ The following are 4 word-clouds for `grapichs`, `medicine`, `sport-hocky`, and `
 <div class="word-cloud-row">
     <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/graphics-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/graphics-word-cloud.png" alt="Word cloud for graphics articles">
         </a>
          <div class="caption">Graphics articles</div>
     </div>
     <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/medicine-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/medicine-word-cloud.png" alt="Word cloud for medicine articles">
         </a>
         <div class="caption">Medicine articles</div>
     </div>
@@ -159,13 +159,13 @@ The following are 4 word-clouds for `grapichs`, `medicine`, `sport-hocky`, and `
 <div class="word-cloud-row">
     <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/sport-hockey-word-cloud.png" alt="Word cloud for sport hockey articles">
         </a>
         <div class="caption">Sport-hockey articles</div>
     </div>
     <div class="word-cloud-column">
         <a href="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
-            <img src="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png">
+            <img src="/assets/images/text-classification-post-assets/politics-middle-east-word-cloud.png" alt="Word cloud for Middle East politics articles">
         </a>
         <div class="caption">Middle-East Politics articles</div>
     </div>
@@ -187,7 +187,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42, strat
 
 # Text vectorization
 
-*Note*: in this section and in the following one, I'll draw some ideas from this book (which I really recommend): [Applied Text Analysis with Python](http://shop.oreilly.com/product/0636920052555.do), the fourth chapter of the book discusses in detail the different vectorization techniques, with sample implementation.
+*Note*: in this section and in the following one, I'll draw some ideas from this book (which I really recommend): [Applied Text Analysis with Python](https://shop.oreilly.com/product/0636920052555.do), the fourth chapter of the book discusses in detail the different vectorization techniques, with sample implementation.
 
 Machine learning algorithms operate *only* on numerical input, expecting a two-dimensional array of size `n_samples`, `n_features` (where rows are samples, and columns are features)
 
@@ -493,7 +493,7 @@ We can think of our model right now more or less like a *Black Box*, it takes so
 
 <figure style="max-width: 700px;">
     <a href="/assets/images/text-classification-post-assets/black-box-ml.png">
-        <img src="/assets/images/text-classification-post-assets/black-box-ml.png">
+        <img src="/assets/images/text-classification-post-assets/black-box-ml.png" alt="Machine learning model represented as a black box">
     </a>
     <figcaption>
         <p>
@@ -524,7 +524,7 @@ The following figure illustrates the relation between model accuracy and interpr
 
 <figure>
     <a href="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png">
-        <img src="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png">
+        <img src="/assets/images/text-classification-post-assets/accuracy-vs-interpretability.png" alt="Model accuracy versus interpretability">
     </a>
     <figcaption>
         <p>

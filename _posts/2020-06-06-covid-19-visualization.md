@@ -12,7 +12,7 @@ image:
   alt: COVID-19 coronavirus illustration
 ---
 
-<p class="post-image-credit">Photo credit: <a href="http://www.rehabforum.org/tools.html">IRF Coronavirus Rehabilitation Tools</a></p>
+<p class="post-image-credit">Photo credit: <a href="https://rehabforum.org/resources/">IRF Coronavirus Rehabilitation Tools</a></p>
 
 # What is this post about
 
