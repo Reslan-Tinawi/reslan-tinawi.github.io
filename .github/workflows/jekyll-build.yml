@@ -40,6 +40,29 @@ jobs:
           test "$(grep -Rl --include='*.html' 'assets/css/plotly.css' _site | wc -l)" -eq 2
           grep -Rqs --include='*.html' 'cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5' _site
           grep -Rqs --include='*.html' 'https://reslan-tinawi.co.uk' _site
+          test -f _site/assets/js/plotly-loader.js
+          test -f _site/assets/js/toc.js
+          grep -qF 'https://cdn.plot.ly/plotly-2.35.3.min.js' _site/assets/js/plotly-loader.js
+          test "$(grep -Rho --include='*.html' 'window\.plotlyCharts\.push' _site | wc -l)" -eq 52
+          test "$(grep -Rho --include='*.html' 'window\.reslanPlotlyRender(' _site | wc -l)" -eq 52
+          test "$(grep -Rho --include='*.html' 'Plotly\.addFrames' _site | wc -l)" -eq 2
+          for page in \
+            2020/05/26/text-classification-using-sklearn-and-nltk.html \
+            2020/06/06/covid-19-visualization.html \
+            2021/10/30/graduate-admission-exploratory-data-analysis.html
+          do
+            grep -qF 'assets/js/plotly-loader.js' "_site/$page"
+            grep -qF 'assets/js/toc.js' "_site/$page"
+          done
+          grep -qF 'assets/js/toc.js' _site/about/index.html
+          if grep -RqsF --include='*.html' 'plotly-latest.min.js' _site; then
+            echo 'Legacy Plotly URL remains in generated HTML'
+            exit 1
+          fi
+          if grep -RqsF --include='*.css' 'article.page{float:left;width:100%}' _site/assets/css; then
+            echo 'Legacy article float override remains in generated CSS'
+            exit 1
+          fi
           if grep -Rqs --include='*.html' -e 'UA-167142401-1' -e 'googletagmanager.com' -e 'google-analytics.com' _site; then
             echo 'Unexpected analytics code remains in generated HTML'
             exit 1

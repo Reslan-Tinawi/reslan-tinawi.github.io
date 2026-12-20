@@ -28,6 +28,14 @@
   {% endfor %}
 {% endif %}
 
+{% if page.toc %}
+<script src="{{ '/assets/js/toc.js' | relative_url }}"></script>
+{% endif %}
+
+{% if page.plotly %}
+<script src="{{ '/assets/js/plotly-loader.js' | relative_url }}"></script>
+{% endif %}
+
 <script type="text/javascript" async
 	src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML">
 </script>

@@ -42,15 +42,39 @@
 @import "minimal-mistakes/sidebar";
 @import "minimal-mistakes/print";
 
-// overriding the CSS to make the pages fully-wide (no empty space on the left)
-// https://github.com/mmistakes/minimal-mistakes/issues/1322
-article.page {
-    float: left;
-    width: 100%;
+// Keep exported charts inside the content column. The Plotly loader also
+// enables autosize so the drawing itself follows the container width.
+.plotly-graph-div {
+    max-width: 100%;
 }
 
-.page__related {
-    width: 100%;
+// Progressive TOC enhancement applied by assets/js/toc.js.
+details.toc > summary.nav__title {
+    cursor: pointer;
+    list-style: none;
+}
+
+details.toc > summary.nav__title::-webkit-details-marker {
+    display: none;
+}
+
+details.toc > summary.nav__title::after {
+    content: "+";
+    float: right;
+    font-size: 1rem;
+}
+
+details.toc[open] > summary.nav__title::after {
+    content: "−";
+}
+
+details.toc:not([open]) > summary.nav__title {
+    border-radius: 4px;
+}
+
+details.toc > summary.nav__title:focus-visible {
+    outline: 2px solid #00adb5;
+    outline-offset: 2px;
 }
 
 figure {
