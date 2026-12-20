@@ -61,6 +61,15 @@ article div.lime {
   border-radius: 6px;
 }
 
+article div.lime h1,
+article div.lime h2,
+article div.lime h3,
+article div.lime h4,
+article div.lime h5,
+article div.lime h6 {
+  color: #fff;
+}
+
 .post-image-credit {
   margin: -0.75rem 0 1.5rem;
   color: var(--text-muted-color);
