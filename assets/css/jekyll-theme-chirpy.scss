@@ -15,6 +15,17 @@
 /* append your custom style below */
 
 /* Site-specific figure and embedded-visualisation styles. */
+
+/* Let flex content shrink and keep wide equations inside their own scroll area. */
+main {
+  min-width: 0;
+}
+
+mjx-container {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 article figure {
   border: 1px solid var(--main-border-color);
   display: flex;
