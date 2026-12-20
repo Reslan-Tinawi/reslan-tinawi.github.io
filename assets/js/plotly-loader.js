@@ -47,18 +47,34 @@
     if (element && title.text) {
       const baseFont = responsiveLayout.font || {};
       const titleFont = title.font || {};
-      const fontSize = titleFont.size || (baseFont.size ? baseFont.size * 1.4 : 17);
+      const fontSize = Number(titleFont.size || (baseFont.size ? baseFont.size * 1.4 : 17)) || 17;
       const fontFamily = titleFont.family || baseFont.family || 'Arial, sans-serif';
       const maxWidth = Math.max(100, element.clientWidth - 32);
       const wrappedText = wrapTitle(title.text, maxWidth, fontSize, fontFamily);
 
       if (wrappedText !== title.text || element.clientWidth < 700) {
+        const lineCount = wrappedText.split(/<br\s*\/?>/gi).length;
+        const topPadding = 16;
+        const baseline = topPadding + fontSize;
+        const titleHeight = lineCount * fontSize * 1.3;
+        const existingMargin = responsiveLayout.margin || {};
+        const existingMarginTop = Number(existingMargin.t) || 0;
+        const containerHeight = element.clientHeight || Number(responsiveLayout.height) || 600;
+
+        // Plotly automargin can place multiline titles above the SVG.
+        // Reserve space explicitly and position the first baseline inside it.
         title.text = wrappedText;
-        title.automargin = true;
+        title.automargin = false;
         title.x = 0.5;
         title.xanchor = 'center';
         title.xref = 'container';
+        title.y = 1 - (baseline / containerHeight);
+        title.yref = 'container';
+        title.yanchor = 'top';
         responsiveLayout.title = title;
+        responsiveLayout.margin = Object.assign({}, existingMargin, {
+          t: Math.max(100, existingMarginTop, topPadding + titleHeight + 12)
+        });
       }
     }
 
