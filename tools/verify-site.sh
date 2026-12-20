@@ -95,6 +95,7 @@ assert_equal 3 "$(count_files 'assets/js/plotly-loader.js')" 'Plotly loader page
 assert_equal 52 "$(count_occurrences 'window.plotlyCharts.push')" 'Plotly chart registration count'
 assert_equal 52 "$(count_occurrences 'window.reslanPlotlyRender(')" 'Plotly render call count'
 assert_equal 2 "$(count_occurrences 'Plotly.addFrames')" 'Plotly animation frame count'
+assert_equal 4 "$(count_occurrences '<li><%- user %></li>')" 'Raw LIME template string count'
 
 if grep -RqsF --include='*.html' \
   -e 'UA-167142401-1' \
