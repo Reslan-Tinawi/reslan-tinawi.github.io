@@ -6,6 +6,7 @@ classes: wide
 tags: [NLP, sklearn, NLTK]
 toc: true
 custom_css: lime
+plotly: true
 ---
 
 <style type="text/css">

@@ -7,6 +7,7 @@ header:
 classes: wide
 toc: true
 custom_css: plotly
+plotly: true
 ---
 
 # What is this post about

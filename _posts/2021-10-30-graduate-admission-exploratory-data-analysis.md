@@ -4,6 +4,7 @@ layout: single
 classes: wide
 toc: true
 custom_css: plotly
+plotly: true
 ---
 
 # Introduction
