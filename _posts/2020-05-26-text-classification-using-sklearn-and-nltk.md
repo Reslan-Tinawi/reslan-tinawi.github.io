@@ -6,7 +6,8 @@ tags: [NLP, sklearn, NLTK, Python, LIME, Explainable AI]
 toc: true
 custom_css: lime
 plotly: true
-refactor_content: false
+# Chirpy's HTML compressor alters strings in the exported LIME bundles.
+compress_html: false
 ---
 
 <style type="text/css">
