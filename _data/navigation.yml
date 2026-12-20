@@ -1,12 +1,6 @@
 # main links
 main:
-  # - title: "Resume"
-  #   url: https://drive.google.com/file/d/18YlR5MWch0as6vS_RO9vuICug9EvyUER/view
-  # - title: "About"
-  #   url: https://mmistakes.github.io/minimal-mistakes/about/
-  # - title: "Sample Posts"
-  #   url: /year-archive/
-  # - title: "Sample Collections"
-  #   url: /collection-archive/
-  # - title: "Sitemap"
-  #   url: /sitemap/
+  - title: "About"
+    url: /about/
+  - title: "Posts by Tag"
+    url: /tags/
