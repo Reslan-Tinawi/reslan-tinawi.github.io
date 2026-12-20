@@ -1,12 +1,22 @@
+# Site settings
 title: Reslan Tinawi
+name: Reslan Tinawi
 email: reslan3121@gmail.com
-description: >- # this means to ignore newlines until "baseurl:"
+description: >-
   Blog about Machine Learning, NLP, Python, and everything in between.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://reslan-tinawi.co.uk" # the base hostname & protocol for your site
+url: "https://reslan-tinawi.co.uk"
+locale: en-GB
+timezone: Europe/London
 masthead_title: "Home"
 search: true
 markdown: kramdown
+
+# Theme: use upstream Minimal Mistakes as a remote theme so the site
+# always builds against a maintained version instead of a vendored copy.
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+minimal_mistakes_skin: "dark"
+github: [metadata]
 
 # Analytics
 analytics:
@@ -22,8 +32,9 @@ author:
   linkedin: "reslan-al-tinawi"
   github: "Reslan-Tinawi"
 
-minimal_mistakes_skin: "dark"
-github: [metadata]
+# Pagination (jekyll-paginate)
+paginate: 5 # amount of posts to show
+paginate_path: /page:num/
 
 plugins:
   - jekyll-feed
@@ -39,7 +50,15 @@ defaults:
       type: posts
     values:
       layout: single
+      author_profile: true
       read_time: true
-      comments: true
+      comments: false
       share: true
       related: true
+  # _pages
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: true

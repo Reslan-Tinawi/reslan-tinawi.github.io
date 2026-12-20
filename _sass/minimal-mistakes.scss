@@ -1,8 +1,8 @@
 /*!
- * Minimal Mistakes Jekyll Theme 4.19.1 by Michael Rose
- * Copyright 2013-2019 Michael Rose - mademistakes.com | @mmistakes
- * Licensed under MIT (https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE)
-*/
+ * Site-specific overrides on top of the Minimal Mistakes theme.
+ * The standard partials are imported from the remote theme
+ * (mmistakes/minimal-mistakes@4.28.1); only the custom rules below are ours.
+ */
 
 /* Variables */
 @import "minimal-mistakes/variables";
@@ -10,8 +10,6 @@
 /* Mixins and functions */
 @import "minimal-mistakes/vendor/breakpoint/breakpoint";
 @include breakpoint-set("to ems", true);
-@import "minimal-mistakes/vendor/magnific-popup/magnific-popup"; // Magnific Popup
-@import "minimal-mistakes/vendor/susy/susy";
 @import "minimal-mistakes/mixins";
 
 /* Core CSS */
@@ -40,7 +38,7 @@
 @import "minimal-mistakes/print";
 
 // overriding the CSS to make the pages fully-wide (no empty space on the left)
-// according to this issue: https://github.com/mmistakes/minimal-mistakes/issues/1322
+// https://github.com/mmistakes/minimal-mistakes/issues/1322
 article.page {
     float: left;
     width: 100%;
